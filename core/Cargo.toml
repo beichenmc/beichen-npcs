@@ -1,0 +1,11 @@
+[package]
+name = "npcs-core"
+description = "Pure-Rust NPC definitions, click-action parser, look-at yaw/pitch math, and YAML persistence for beichen-npcs."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_yaml.workspace = true

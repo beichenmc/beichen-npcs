@@ -1,0 +1,17 @@
+# beichen-npcs — Independent Rust/WASM lightweight click-command NPC plugin for BeichenMC.
+commands = ["npc"]
+
+command-permission-op = 2
+
+[command-permissions]
+"npc" = ["npcs.*", "npcs.admin", "npcs.list", "npcs.info"]
+
+[permissions]
+"npcs.*" = "op"
+"npcs.admin" = "op"
+"npcs.list" = "true"
+"npcs.info" = "true"
+
+[limits]
+memory_mib = 64
+call_budget_ms = 25
