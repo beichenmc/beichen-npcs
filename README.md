@@ -2,7 +2,7 @@
 
 Independent Rust/WASM lightweight click-command NPC plugin for BeichenMC with `/npc` management commands, floating `text_display` nameplates, look-at tracking, and YAML persistence.
 
-Target runtime: **BeichenMC `v0.2.0-mc26.3`** (`beichenmc:plugin@0.14.0` + `beichenmc:arena@0.1.0` WIT / `wasm32-wasip2`).
+Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` + `beichenmc:arena@0.1.0` WIT / `wasm32-wasip2`).
 
 ## Features
 
