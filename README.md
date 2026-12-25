@@ -1,48 +1,31 @@
-# beichen-npcs
+# Beichen NPCs
 
-Independent Rust/WASM lightweight click-command NPC plugin for BeichenMC with `/npc` management commands, floating `text_display` nameplates, look-at tracking, and YAML persistence.
+Native Blood click-command NPC plugin for BeichenMC with floating nameplates, look-at tracking, and action queues.
 
-Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` + `beichenmc:arena@0.1.0` WIT / `wasm32-wasip2`).
+**v1.0.0-alpha.1 · BeichenMC v1.0.0-alpha.1 · Linux x86_64 · MIT**
 
-## Features
+Spawns and persists interactive NPCs with floating `text_display` nameplates, optional glowing and scale settings, look-at behavior, permission gates, cooldowns, and click actions (`[message]`, `[console]`, `[player]`, `[teleport]`).
 
-- **Zero-AI lightweight entities**: spawns persistent, invulnerable, gravity-less, non-collidable entities (`entity.summon`, `entity.set-ai(false)`, `arena.set-mob-persistent(true)`) with optional floating `minecraft:text_display` nameplates.
-- **Amortized look-at tracking**: rotates NPCs toward the nearest player within radius on a 5-tick (4 Hz) timer only when `lookat` is enabled and players are online, skipping updates smaller than 2 degrees.
-- **Click actions**: `[player] <cmd>`, `[console] <cmd>`, `[message] <minimessage>`, `[sound] <id> <vol> <pitch>`, and `[teleport] <world> <x> <y> <z> [yaw] [pitch]` with `{player}`/`{uuid}` placeholders, per-player click cooldowns, and optional permission gates.
-- **Zero-orphan lifecycle**: despawns both body and nameplate entities on `on-disable`, `remove`, and `reload`, and dynamically mutes interaction/damage listeners when 0 NPCs are active.
+Commands: `/npc` with `create`, `remove`, `list`, `info`, `movehere`, `tp`, `type`, `displayname`, `glowing`, `scale`, `lookat`, `permission`, `cooldown`, `action <add|remove|list|clear>`, `reload`, and `help`.
 
-## Commands & Permissions
+Native package: `xb_npcs` (live-reloadable, `caps: []`).
 
-| Command | Permission | Description |
-|---|---|---|
-| `/npc create <name> [type]` | `npcs.admin` | Create an NPC at your position |
-| `/npc remove <name>` | `npcs.admin` | Delete an NPC |
-| `/npc list` / `/npc info <name>` | `npcs.list` / `npcs.info` | List or inspect NPCs |
-| `/npc movehere <name>` / `/npc tp <name>` | `npcs.admin` | Move or teleport to an NPC |
-| `/npc displayname\|type\|lookat\|scale\|glowing <name> <val>` | `npcs.admin` | Configure NPC appearance & behavior |
-| `/npc action add\|remove\|list\|clear <name> [...]` | `npcs.admin` | Manage click actions |
-| `/npc cooldown\|permission <name> <val>` | `npcs.admin` | Configure cooldown (ms) or permission gate |
-| `/npc reload` | `npcs.admin` | Reload `npcs.yml` |
+## Install
 
-## Build & Test
+Download `xb_npcs.so` and `SHA256SUMS` from the [alpha release](https://github.com/beichenmc/beichen-npcs/releases/tag/v1.0.0-alpha.1). Run `sha256sum -c SHA256SUMS` in the download directory. With the server stopped, copy the verified libraries into `plugins/` and start BeichenMC with `--plugin-dir ./plugins`. Replace files with the same names rather than loading duplicate copies.
 
-```bash
-rustup target add wasm32-wasip2
-cargo build --release -p npcs --target wasm32-wasip2
+Native plugins run in the server process. Only load trusted code. Back up your data and test in a separate server directory before migrating; this alpha does not guarantee feature or data compatibility with [Rust/WASM v0.5](https://github.com/beichenmc/beichen-npcs/tree/rust-v0.5).
+
+## Build and test
+
+Install [Blood 0.0.23](https://github.com/anomalyco/blood/releases/tag/v0.0.23), Clang 16+ and GNU binutils. From the repository root:
+
+```sh
+./build.sh
 ```
 
-Output component: `target/wasm32-wasip2/release/npcs.wasm` (deploy alongside `npcs/plugin.toml` renamed to `npcs.toml`).
-
-### Host unit tests (`npcs-core`)
-
-```bash
-cargo test --target x86_64-pc-windows-gnu -p npcs-core
-```
+This checks and tests the workspace, then writes the native libraries and checksums to `dist/`. The [BeichenMC SDK snapshot](https://github.com/beichenmc/beichenmc/tree/e2c9d90a37ef1d018fd225722fb59e318aa90fee/pkg/xb_api) is included in `vendor/` with `xb_math`. No engine checkout or Rust toolchain is required.
 
 ## Interoperability Notice
 
-This is an independent Rust implementation built for BeichenMC. No upstream source code is copied or bundled. Not affiliated with or endorsed by FancyNpcs, Citizens, or their authors.
-
-## License
-
-MIT License (see `LICENSE`).
+This is an independent Blood implementation for BeichenMC. No third-party plugin source is bundled. Command and protocol names identify compatibility only; no affiliation or endorsement is implied.
